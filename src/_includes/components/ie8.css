@@ -7,7 +7,9 @@ a { color: #88b858; }
 img { max-width: 100%; }
 /* IE8 keeps the height attribute of a shrunken image unless width is also auto. */
 .column img, picture img { width: auto; height: auto; }
-html .background { filter: alpha(opacity=50); }
+/* IE8 hides a negative z-index image behind the page colour, so lift the content instead. */
+html .background { left: 0; z-index: 0; filter: alpha(opacity=50); }
+header, main, footer { position: relative; z-index: 1; }
 
 pre, code { background-color: #222; }
 blockquote, .postlist-description { border-left: #88b858 0.25em solid; }

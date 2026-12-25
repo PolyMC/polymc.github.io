@@ -10,16 +10,19 @@
     {% include "components/users.css" %}
     {% include "index.css" %}
     {% endset %}
-    <style>{{css | cssmin | safe}}</style>
-    {%- set ie8css %}{% include "components/ie8.css" %}{% endset %}
+    <!-- Runs before any style so that IE8 can match these element selectors. -->
     <!--[if lt IE 9]>
-    <style>{{ie8css | cssmin | safe}}</style>
     <script>
       (function () {
         var tags = ["header", "nav", "main", "footer", "section", "picture", "time"];
         for (var i = 0; i < tags.length; i++) document.createElement(tags[i]);
       })();
     </script>
+    <![endif]-->
+    <style>{{css | cssmin | safe}}</style>
+    {%- set ie8css %}{% include "components/ie8.css" %}{% endset %}
+    <!--[if lt IE 9]>
+    <style>{{ie8css | cssmin | safe}}</style>
     <![endif]-->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
