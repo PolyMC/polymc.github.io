@@ -11,11 +11,11 @@ img { max-width: 100%; }
 html .background { left: 0; z-index: 0; filter: alpha(opacity=50); }
 header, main, footer { position: relative; z-index: 1; }
 /* The same for plain divs, which work even if the script creating the HTML5 elements did not run. */
-.navbar, .links, .hero-body, .content, .download-content, .download-tab-list, .footer { position: relative; z-index: 1; }
+.navbar, .links, .hero-body, .content, .download-content, .download-tab-list, .infobox, .footer { position: relative; z-index: 1; }
 
 pre, code { background-color: #222; }
 blockquote, .postlist-description { border-left: #88b858 0.25em solid; }
-.content, .download-content, .postlist-item, .user-info, nav { background-color: #333; }
+.content, .download-content, .postlist-item, .user-info, nav, .ie8-nav { background-color: #333; }
 .infobox, .card, .wiki-toc, .user-contrib, .download-tab-list { background-color: #444; }
 .button, .button:hover, .button:focus, .notification.is-info { background-color: #88b858; }
 .button.secondary { background-color: #a87953; }
@@ -24,7 +24,8 @@ blockquote, .postlist-description { border-left: #88b858 0.25em solid; }
 /* Header */
 /* A percentage max-width collapses an image to zero in a shrink-to-fit box. */
 .home { max-width: none; width: 156px; height: 56px; border: 0; vertical-align: middle; color: #fff; }
-nav { overflow: hidden; }
+nav, .ie8-nav { overflow: hidden; }
+.ie8-nav { position: relative; z-index: 1; padding: 0.5em; }
 .navbar { float: left; }
 .navbar a, .navbar .nav { display: inline-block; vertical-align: middle; }
 .links { float: right; text-align: right; }
@@ -53,3 +54,12 @@ nav { overflow: hidden; }
 .user-info { display: inline-block; vertical-align: top; color: #fff; }
 .user-info-overlay { display: none; background-color: #88b858; }
 .user-info:hover .user-info-overlay { display: block; }
+
+/* IE8 has no clip-path, so border triangles make the pointed button ends. */
+.button { margin: 0.25em 0.85em; padding: 0.5em 0.9em; line-height: 1.2em; }
+.button:before, .button:after { content: ""; position: absolute; top: 0; width: 0; height: 0; border-style: solid; border-color: transparent; }
+.button:before { left: -0.6em; border-width: 1.1em 0.6em 1.1em 0; border-right-color: #88b858; }
+.button:after { right: -0.6em; border-width: 1.1em 0 1.1em 0.6em; border-left-color: #88b858; }
+.button.secondary:before { border-right-color: #a87953; }
+.button.secondary:after { border-left-color: #a87953; }
+.card .button { display: block; width: auto; margin: 0 0.6em; }
