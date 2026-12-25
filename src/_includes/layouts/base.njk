@@ -11,6 +11,16 @@
     {% include "index.css" %}
     {% endset %}
     <style>{{css | cssmin | safe}}</style>
+    {%- set ie8css %}{% include "components/ie8.css" %}{% endset %}
+    <!--[if lt IE 9]>
+    <style>{{ie8css | cssmin | safe}}</style>
+    <script>
+      (function () {
+        var tags = ["header", "nav", "main", "footer", "section", "picture", "time"];
+        for (var i = 0; i < tags.length; i++) document.createElement(tags[i]);
+      })();
+    </script>
+    <![endif]-->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ metadata.title }} - {{ title or eleventyNavigation.key }}</title>

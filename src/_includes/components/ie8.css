@@ -1,0 +1,49 @@
+/* IE8 fallback. It has no CSS variables, flexbox or media queries,
+   so this repeats the dark theme and the desktop layout. */
+header, nav, main, footer, section, picture, time { display: block; }
+html { background-color: #333; }
+body { color: #fff; }
+a { color: #88b858; }
+img { max-width: 100%; }
+picture img { height: auto; }
+html .background { filter: alpha(opacity=50); }
+
+pre, code { background-color: #222; }
+blockquote, .postlist-description { border-left: #88b858 0.25em solid; }
+.content, .download-content, .postlist-item, .user-info, nav { background-color: #333; }
+.infobox, .card, .wiki-toc, .user-contrib, .download-tab-list { background-color: #444; }
+.button, .button:hover, .button:focus, .notification.is-info { background-color: #88b858; }
+.button.secondary { background-color: #a87953; }
+.button-disabled { background-color: #969696; }
+
+/* Header */
+.home { height: 56px; border: 0; vertical-align: middle; color: #fff; }
+nav { overflow: hidden; }
+.navbar { float: left; }
+.navbar a, .navbar .nav { display: inline-block; vertical-align: middle; }
+.links { float: right; text-align: right; }
+.social-links { display: inline-block; vertical-align: middle; }
+.links div { display: inline-block; }
+.social-links i, .nav-item a { color: #fff; }
+
+/* Columns. The rtl direction stands in for row-reverse. */
+.row { display: table; width: 100%; table-layout: fixed; }
+.column { display: table-cell; vertical-align: middle; }
+.row-reverse { direction: rtl; }
+.row-reverse > div { direction: ltr; }
+.tmpl-wiki .row { table-layout: auto; }
+.wiki-content { display: table-cell; width: 80%; vertical-align: top; padding-left: 1em; }
+.wiki-toc { display: table-cell; vertical-align: top; }
+.wiki-toc-list > li > a, .wiki-tag a, .post-tag { color: #fff; }
+
+/* Download tabs */
+.download-tab-list { display: table; width: 100%; }
+.download-tab-list li { display: table-cell; text-align: center; }
+.download-tab-list a { display: block; color: #fff; }
+.download-tab-list i { display: inline; color: #fff; }
+.download-tab-active a { background-color: #333; }
+
+/* About page. Without opacity support the overlay would hide every avatar. */
+.user-info { display: inline-block; vertical-align: top; color: #fff; }
+.user-info-overlay { display: none; background-color: #88b858; }
+.user-info:hover .user-info-overlay { display: block; }
