@@ -15,8 +15,8 @@ header, main, footer { position: relative; z-index: 1; }
 
 pre, code { background-color: #222; }
 blockquote, .postlist-description { border-left: #88b858 0.25em solid; }
-.content, .download-content, .postlist-item, .user-info, nav, .ie8-nav { background-color: #333; }
-.infobox, .card, .wiki-toc, .user-contrib, .download-tab-list { background-color: #444; }
+.content, .download-content, .postlist-item, .user-info, nav, .ie8-nav { background-color: #444; }
+.infobox, .card, .wiki-toc, .user-contrib, .download-tab-list { background-color: #555; }
 .button, .button:hover, .button:focus, .notification.is-info { background-color: #88b858; }
 .button.secondary { background-color: #a87953; }
 .button-disabled { background-color: #969696; }
@@ -25,6 +25,7 @@ blockquote, .postlist-description { border-left: #88b858 0.25em solid; }
 /* A percentage max-width collapses an image to zero in a shrink-to-fit box. */
 .home { max-width: none; width: 156px; height: 56px; border: 0; vertical-align: middle; color: #fff; }
 nav, .ie8-nav { overflow: hidden; }
+nav.container { max-width: none; }
 .ie8-nav { position: relative; z-index: 1; padding: 0.5em; }
 .navbar { float: left; }
 .navbar a, .navbar .nav { display: inline-block; vertical-align: middle; }
@@ -48,7 +49,7 @@ nav, .ie8-nav { overflow: hidden; }
 .download-tab-list li { display: table-cell; text-align: center; }
 .download-tab-list a { display: block; color: #fff; }
 .download-tab-list i { display: inline; color: #fff; }
-.download-tab-active a { background-color: #333; }
+.download-tab-active a { background-color: #444; }
 
 /* About page. Without opacity support the overlay would hide every avatar. */
 .user-info { display: inline-block; vertical-align: top; color: #fff; }
