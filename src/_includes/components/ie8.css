@@ -5,7 +5,8 @@ html { background-color: #333; }
 body { color: #fff; }
 a { color: #88b858; }
 img { max-width: 100%; }
-picture img { height: auto; }
+/* IE8 keeps the height attribute of a shrunken image unless width is also auto. */
+.column img, picture img { width: auto; height: auto; }
 html .background { filter: alpha(opacity=50); }
 
 pre, code { background-color: #222; }
@@ -17,7 +18,8 @@ blockquote, .postlist-description { border-left: #88b858 0.25em solid; }
 .button-disabled { background-color: #969696; }
 
 /* Header */
-.home { height: 56px; border: 0; vertical-align: middle; color: #fff; }
+/* A percentage max-width collapses an image to zero in a shrink-to-fit box. */
+.home { max-width: none; width: 156px; height: 56px; border: 0; vertical-align: middle; color: #fff; }
 nav { overflow: hidden; }
 .navbar { float: left; }
 .navbar a, .navbar .nav { display: inline-block; vertical-align: middle; }
@@ -28,7 +30,7 @@ nav { overflow: hidden; }
 
 /* Columns. The rtl direction stands in for row-reverse. */
 .row { display: table; width: 100%; table-layout: fixed; }
-.column { display: table-cell; vertical-align: middle; }
+.column { display: table-cell; width: 50%; vertical-align: middle; }
 .row-reverse { direction: rtl; }
 .row-reverse > div { direction: ltr; }
 .tmpl-wiki .row { table-layout: auto; }
