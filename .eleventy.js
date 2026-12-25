@@ -1,13 +1,11 @@
 const { DateTime } = require("luxon");
-const fs = require("fs");
-const pluginRss = require("@11ty/eleventy-plugin-rss");
+const pluginRss = require("@11ty/eleventy-plugin-rss").default;
 const pluginSyntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
 const pluginNavigation = require("@11ty/eleventy-navigation");
 const markdownIt = require("markdown-it");
 const markdownItAnchor = require("markdown-it-anchor");
 const cleanCSS = require("clean-css");
-const { EleventyRenderPlugin } = require("@11ty/eleventy");
-const Image = require("@11ty/eleventy-img");
+const Image = require("@11ty/eleventy-img").default;
 
 async function image(alt, filepath, darkpath, classes, lossless = true, sizes = "100vw") {
   if (alt === undefined) {
@@ -16,7 +14,7 @@ async function image(alt, filepath, darkpath, classes, lossless = true, sizes = 
   }
 
   let options = {
-    widths: [null],
+    widths: ["auto"],
     formats: lossless ? ["webp", "png"] : ["webp", "jpeg"],
     urlPath: "/img/built/",
     outputDir: "_site/img/built/",
@@ -89,7 +87,6 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPlugin(pluginRss);
   eleventyConfig.addPlugin(pluginSyntaxHighlight);
   eleventyConfig.addPlugin(pluginNavigation);
-  eleventyConfig.addPlugin(EleventyRenderPlugin);
 
   // Add shortcodes
   eleventyConfig.addNunjucksAsyncShortcode("image", image);
@@ -162,24 +159,8 @@ module.exports = function (eleventyConfig) {
     slugify: eleventyConfig.getFilter("slug"),
   });
   eleventyConfig.setLibrary("md", markdownLibrary);
-
-  // Override Browsersync defaults (used only with --serve)
-  eleventyConfig.setBrowserSyncConfig({
-    callbacks: {
-      ready: function (err, browserSync) {
-        const content_404 = fs.readFileSync("_site/404.html");
-
-        browserSync.addMiddleware("*", (req, res) => {
-          // Provides the 404 content without redirect.
-          res.writeHead(404, { "Content-Type": "text/html; charset=UTF-8" });
-          res.write(content_404);
-          res.end();
-        });
-      },
-    },
-    ui: false,
-    ghostMode: false,
-  });
+  // Eleventy 2+ disables indented code blocks by default; copying.md uses them.
+  eleventyConfig.amendLibrary("md", (md) => md.enable("code"));
 
   return {
     // Control which files Eleventy will process
