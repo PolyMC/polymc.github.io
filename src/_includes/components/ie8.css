@@ -10,6 +10,8 @@ img { max-width: 100%; }
 /* IE8 hides a negative z-index image behind the page colour, so lift the content instead. */
 html .background { left: 0; z-index: 0; filter: alpha(opacity=50); }
 header, main, footer { position: relative; z-index: 1; }
+/* The same for plain divs, which work even if the script creating the HTML5 elements did not run. */
+.navbar, .links, .hero-body, .content, .download-content, .download-tab-list, .footer { position: relative; z-index: 1; }
 
 pre, code { background-color: #222; }
 blockquote, .postlist-description { border-left: #88b858 0.25em solid; }
