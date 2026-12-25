@@ -14,12 +14,20 @@ jobs:
         node-version: [16.x]
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      # Eleventy skips images it already generated, which is most of the build time.
+      - name: Cache generated images
+        uses: actions/cache@v6
+        with:
+          path: _site/img/built
+          key: images-${{ hashFiles('src/img/**', '.eleventy.js', 'package-lock.json') }}
 
       - name: Install dependencies & build
         run: |
