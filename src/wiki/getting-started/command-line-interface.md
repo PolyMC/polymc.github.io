@@ -8,17 +8,22 @@ eleventyNavigation:
 # Using PolyMC via the Command Line
 
 ```
-Usage: polymc [-h] [-V] [-d <dir>] [-l <launch>] [-s <server>] [-a <profile>] [--alive] [-I <import>]
+Usage: polymc [options]
+PolyMC
 
-Options & Switches:
-  -h, --help            Display this help and exit.
-  -V, --version         Display program version and exit.
-  -d, --dir <dir>       Use the supplied folder as application root instead of the binary location (use '.' for current)
-  -l, --launch <launch> Launch the specified instance (by instance ID)
-  -s, --server <server> Join the specified server on launch (only valid in combination with --launch)
-  -a, --profile <profile> Use the account specified by its profile name (only valid in combination with --launch)
-  --alive               Write a small 'live.check' file after the launcher starts
-  -I, --import <import> Import instance from specified zip (local path or URL)
+Options:
+  -d, --dir <directory>    Use a custom path as application root (use '.' for
+                           current directory)
+  -l, --launch <instance>  Launch the specified instance (by instance ID)
+  -s, --server <address>   Join the specified server on launch (only valid in
+                           combination with --launch)
+  -a, --profile <profile>  Use the account specified by its profile name (only
+                           valid in combination with --launch)
+  -I, --import <file>      Import instance from specified zip (local path or
+                           URL)
+  -h, --help               Displays help on commandline options.
+  --help-all               Displays help, including generic Qt options.
+  -v, --version            Displays version information.
 ```
 
 ## What is an instance ID, and where do I find it?
